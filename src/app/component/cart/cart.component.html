@@ -1,0 +1,39 @@
+<div class="cart-container">
+  <h2>Your Cart</h2>
+
+  <div *ngIf="cartItems.length === 0">
+    <p>Your cart is empty.</p>
+  </div>
+
+  <table *ngIf="cartItems.length > 0" class="cart-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Remove</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cartItems">
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.product.price | currency:'USD' }}</td>
+        <td>
+          <input type="number" [value]="item.quantity" min="1" (change)="updateQuantity(item.product._id!, $event)" />
+        </td>
+        <td>{{ item.product.price * item.quantity | currency:'USD' }}</td>
+        <td>
+          <button mat-icon-button color="warn" (click)="removeItem(item.product._id!)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="cart-summary" *ngIf="cartItems.length > 0">
+    <h3>Total: {{ total | currency:'USD' }}</h3>
+    <button mat-raised-button color="primary" (click)="clearCart()">Clear Cart</button>
+  </div>
+</div>

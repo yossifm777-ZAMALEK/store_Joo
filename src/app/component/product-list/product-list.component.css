@@ -1,0 +1,24 @@
+.products-container {
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 20px;
+}
+
+.product-card {
+  max-width: 280px;
+}
+
+.price {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.error {
+  color: red;
+  margin-bottom: 15px;
+}
